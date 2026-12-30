@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* ORVA design tokens --------------------------------------------------------
+   Simple and professional: white surfaces, a single prussian-blue accent,
+   carmine reserved for overdue/alerts, Literata for headings, Inter for UI. */
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-literata), Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --color-page: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-ink: #10131a;
+  --color-ink-2: #4b5260;
+  --color-ink-3: #868c98;
+  --color-line: #e5e7eb;
+  --color-line-strong: #d1d5db;
+
+  --color-brand: #0b4f8a;
+  --color-brand-hover: #093f6f;
+  --color-brand-soft: #e8f0f8;
+  --color-night: #0f1217;
+  --color-alert: #c1121f;
+  --color-alert-soft: #fdecee;
+
+  /* Data-viz (validated categorical slot 1, sequential blue) */
+  --color-series-1: #257de0;
+  --color-grid: #e7e7e7;
+  --color-axis: #c2c2c2;
+}
+
+:root {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* Shared component utilities --------------------------------------------- */
+/* Inputs are 16px on phones (prevents iOS zoom on focus) and 14px from sm up. */
+@utility input {
+  @apply block w-full min-h-11 rounded-lg border border-line-strong bg-surface px-3 py-2 text-base text-ink
+    placeholder:text-ink-3 transition
+    focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15
+    disabled:bg-page disabled:text-ink-3
+    aria-invalid:border-alert sm:min-h-10 sm:text-sm;
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium
+    transition select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/20
+    disabled:opacity-60 disabled:pointer-events-none sm:min-h-10 sm:px-3.5;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-white shadow-sm hover:bg-brand-hover active:bg-brand-hover;
+}
+@utility btn-secondary {
+  @apply btn border border-line-strong bg-surface text-ink hover:bg-page active:bg-page;
+}
+@utility btn-ghost {
+  @apply btn text-ink-2 hover:bg-black/5 hover:text-ink active:bg-black/5;
+}
+@utility btn-danger {
+  @apply btn border border-alert/25 bg-surface text-alert hover:bg-alert-soft;
+}
+@utility btn-sm {
+  @apply min-h-9 px-3 py-1.5 text-xs sm:min-h-8 sm:px-2.5;
+}
+@utility card {
+  @apply rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(16,19,26,0.04)];
+}
+@utility font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Form action bar: sticks above the mobile tab bar, inline on larger screens. */
+@utility form-actions {
+  position: sticky;
+  bottom: calc(4rem + env(safe-area-inset-bottom));
+  z-index: 20;
+  margin: 1.5rem -1rem 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  border-top: 1px solid var(--color-line);
+  background: color-mix(in oklab, var(--color-surface) 95%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 0.75rem 1rem;
+  & > :last-child { grid-column: 1 / -1; grid-row: 1; }
+  @media (min-width: 40rem) {
+    margin: 1.5rem -1.5rem 0;
+    padding: 0.75rem 1.5rem;
+  }
+  @media (min-width: 64rem) {
+    position: static;
+    margin: 1.5rem 0 0;
+    display: flex;
+    justify-content: flex-end;
+    background: transparent;
+    backdrop-filter: none;
+    padding: 1.25rem 0 0;
+    & > :last-child { grid-column: auto; grid-row: auto; }
+  }
+}
+
+select.input {
+  appearance: none;
+  padding-right: 2rem;
+  background-repeat: no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23868c98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right 0.6rem center;
+}
+
+/* Hide horizontal scrollbars on chip / tab rows while keeping them scrollable */
+.scroll-row {
+  scrollbar-width: none;
+}
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  aside, header, nav, .no-print { display: none !important; }
+}
